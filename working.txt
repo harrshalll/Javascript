@@ -1,0 +1,41 @@
+everything in js happens inside an execution context.
+execution context has two phase.
+a.memory component(variable environment)---> here, all the variables , functions are stored with there values
+b.code component(Thread of execution)--> actual code execution of js.
+js is synchronous single threaded language
+synchronous means js execute single command at a time
+single threaded means code will execute in a sequential manner
+
+
+How js code executed?---> execution context happens in two phases
+1st phase(Memory Creation phase)--->js stores the variable and function in phase 
+js stores variables and function in memory even before code execution starts
+eg.var n = 2;
+function square (num) {
+    var ans = num * num;
+    return ans;
+}
+var square2 = square(n);
+var square4 = square(4);
+
+here in 1st phase variable stores as n:undefined, square2:undefined, square4:undefined
+and function stores as square: all the code inside scope.
+n        : undefined
+square   : function square(num) { var ans = num * num; return ans; }
+square2  : undefined
+square4  : undefined
+
+2nd phase(Code execution phase)-->js store value of variable inside n and function invocation happened.Each function call creates a new Execution Context.
+All the operation performs in the code execution phase
+
+call stack in js---> code execution happens in stack concept.
+
+Hoisting in js--->accessing the functions and variables even before defining.How JS sets up memory before execution
+eg:  getName();
+     console.log(x);
+     var x = 5;
+     function getName() {
+        console.log("Namaste Javascript");
+     }
+
+every Execution contest popped out after run the full code.
